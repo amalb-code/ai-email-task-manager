@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Ensure the page displays correctly on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Define the browser tab title -->
+    <title>Create Account | AI Email Action Manager</title>
+
+    <!-- Load the dark theme signup stylesheet -->
+    <link rel="stylesheet" href="css/signup.css">
+</head>
+
+<body>
+
+    <!-- Main container for the signup form -->
+    <main class="signup-container" style="display: none;">
+
+        <!-- Brand section -->
+        <header class="brand">
+            <div class="brand-icon">A</div>
+            <span>AI Email Action Manager</span>
+        </header>
+
+        <!-- Signup form card -->
+        <section class="signup-card">
+
+            <p class="eyebrow">GET STARTED</p>
+
+            <h1>Create an account</h1>
+            <p class="description">Sign up to prioritize your email action items.</p>
+
+            <!-- Signup form -->
+            <form id="signup-form">
+
+                <!-- Full name field -->
+                <div class="form-group">
+                    <label for="full-name">Full name</label>
+                    <input type="text" id="full-name" name="fullName" autocomplete="name" placeholder="Enter your full name" required>
+                </div>
+
+                <!-- Email address field -->
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="Enter your email" required>
+                </div>
+
+                <!-- Password field -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" id="signup-button">Create account</button>
+
+            </form>
+
+            <!-- Display signup success and error messages -->
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <!-- Link back to login -->
+            <p class="signin-link">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </p>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>AI Email Action Manager</p>
+            <p>Organize your work. Stay focused. Get things done.</p>
+        </footer>
+
+    </main>
+
+    <!-- Load the Supabase client library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Initialize Supabase before loading signup logic -->
+    <script src="js/supabase-client.js"></script>
+
+    <!-- Handle signup form interactions -->
+    <script src="js/signup.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Ensure responsive layout on all screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Define the browser tab title -->
+    <title>Login | AI Email Action Manager</title>
+
+    <!-- Load the dark theme login stylesheet -->
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <!-- Main container for the login page -->
+    <main class="login-container" style="display: none;">
+
+        <!-- Brand section -->
+        <header class="brand">
+            <div class="brand-icon">A</div>
+            <span>AI Email Action Manager</span>
+        </header>
+
+        <!-- Login form card -->
+        <section class="login-card">
+
+            <p class="eyebrow">WELCOME BACK</p>
+
+            <h1>Sign in to your account</h1>
+
+            <p class="description">
+                View and track your AI-extracted email tasks in one place.
+            </p>
+
+            <!-- Login form -->
+            <form id="login-form">
+
+                <!-- Email address field -->
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="Enter your email"
+                        required>
+                </div>
+
+                <!-- Password field -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password"
+                        placeholder="Enter your password" required>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" id="login-button">
+                    Sign in
+                </button>
+
+            </form>
+
+            <!-- Display login success and error messages -->
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <!-- Link to the signup page -->
+            <p class="signup-link">
+                Don't have an account?
+                <a href="signup.html">Create one</a>
+            </p>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>AI Email Action Manager</p>
+            <p>Organize your work. Stay focused. Get things done.</p>
+        </footer>
+
+    </main>
+
+    <!-- Load the Supabase JavaScript client library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Initialize the shared Supabase client -->
+    <script src="js/supabase-client.js"></script>
+
+    <!-- Handle login form interactions -->
+    <script src="js/login.js"></script>
+
+</body>
+
+</html>

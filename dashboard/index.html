@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AI Email Action Manager</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Load the dark theme dashboard stylesheet -->
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+    <!-- Main layout container (hidden initially until authentication is confirmed) -->
+    <div class="dashboard-layout" id="dashboard-layout" style="display: none;">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-badge">
+                    <span class="brand-letter">A</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">AI Email Action</span>
+                    <span class="brand-tag">Manager</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <span class="nav-heading">WORKSPACE</span>
+                <a href="index.html" class="nav-link active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Overview</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-titles">
+                    <h1 class="header-title">Overview</h1>
+                    <p class="header-subtitle">Email intelligence & task management</p>
+                </div>
+
+                <div class="header-actions">
+                    <!-- User Profile & Session Controls -->
+                    <div class="user-profile">
+                        <div class="user-avatar" id="user-avatar">U</div>
+                        <div class="user-meta">
+                            <span class="user-role">Account</span>
+                            <span class="user-email" id="user-email">Checking session...</span>
+                        </div>
+                        <button id="logout-button" class="btn-logout" type="button" title="Log out of your account">
+                            <svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            <span>Log out</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Container -->
+            <main class="dashboard-content">
+
+                <!-- Error Notification Banner (Hidden by default) -->
+                <div class="error-banner" id="error-banner" style="display: none;" role="alert">
+                    <span id="error-banner-text">Failed to connect to database. Please verify your connection.</span>
+                    <button class="btn-retry" type="button" id="btn-retry-fetch">Retry</button>
+                </div>
+
+                <!-- Section A: Statistics Cards -->
+                <section class="dashboard-section">
+                    <div class="section-title-wrap">
+                        <h2 class="section-heading">Key Statistics</h2>
+                        <span class="section-note">Database metrics</span>
+                    </div>
+
+                    <div class="stats-grid">
+                        <!-- Total Emails -->
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Total Emails</span>
+                                <div class="stat-icon emails" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="stat-number" id="stat-total-emails">0</div>
+                            <div class="stat-trend neutral">
+                                <span class="trend-text" id="stat-emails-subtext">Emails received</span>
+                            </div>
+                        </article>
+
+                        <!-- Total Tasks -->
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Total Tasks</span>
+                                <div class="stat-icon tasks" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="9 11 12 14 22 4"></polyline>
+                                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="stat-number" id="stat-total-tasks">0</div>
+                            <div class="stat-trend neutral">
+                                <span class="trend-text" id="stat-tasks-subtext">Extracted via AI</span>
+                            </div>
+                        </article>
+
+                        <!-- Overdue Tasks -->
+                        <article class="stat-card alert-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Overdue Tasks</span>
+                                <div class="stat-icon overdue" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="stat-number" id="stat-overdue-tasks">0</div>
+                            <div class="stat-trend danger">
+                                <span class="trend-text">Past deadline</span>
+                            </div>
+                        </article>
+
+                        <!-- Due Soon Tasks -->
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Due Soon</span>
+                                <div class="stat-icon duesoon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="stat-number" id="stat-duesoon-tasks">0</div>
+                            <div class="stat-trend warning">
+                                <span class="trend-text">Due within 48 hours</span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Section B & C: Status & Priority Overview -->
+                <div class="overview-grid">
+
+                    <!-- Section B: Task Status Overview -->
+                    <section class="overview-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-heading">Task Status Overview</h2>
+                                <p class="panel-subheading">Breakdown across all task lifecycles</p>
+                            </div>
+                            <span class="count-pill" id="status-total-count">0 Tasks</span>
+                        </div>
+
+                        <div class="status-cards-grid">
+                            <!-- Pending Status -->
+                            <div class="status-box status-pending">
+                                <div class="status-top">
+                                    <span class="status-badge-tag pending">Pending</span>
+                                    <span class="status-qty" id="status-pending-qty">0</span>
+                                </div>
+                                <p class="status-desc">Awaiting action</p>
+                            </div>
+
+                            <!-- In Progress Status -->
+                            <div class="status-box status-in-progress">
+                                <div class="status-top">
+                                    <span class="status-badge-tag in-progress">In Progress</span>
+                                    <span class="status-qty" id="status-inprogress-qty">0</span>
+                                </div>
+                                <p class="status-desc">Actively in development</p>
+                            </div>
+
+                            <!-- Completed Status -->
+                            <div class="status-box status-completed">
+                                <div class="status-top">
+                                    <span class="status-badge-tag completed">Completed</span>
+                                    <span class="status-qty" id="status-completed-qty">0</span>
+                                </div>
+                                <p class="status-desc">Successfully concluded</p>
+                            </div>
+
+                            <!-- Overdue Status -->
+                            <div class="status-box status-overdue">
+                                <div class="status-top">
+                                    <span class="status-badge-tag overdue">Overdue</span>
+                                    <span class="status-qty" id="status-overdue-qty">0</span>
+                                </div>
+                                <p class="status-desc">Deadline passed without completion</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section C: Task Priority Overview -->
+                    <section class="overview-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-heading">Task Priority Overview</h2>
+                                <p class="panel-subheading">Distribution by importance level</p>
+                            </div>
+                            <span class="count-pill">3 Levels</span>
+                        </div>
+
+                        <div class="priority-list">
+                            <!-- High Priority -->
+                            <div class="priority-row priority-high">
+                                <div class="priority-info">
+                                    <span class="priority-badge-tag high">High</span>
+                                    <span class="priority-summary">Critical deliverables requiring immediate focus</span>
+                                </div>
+                                <div class="priority-metric">
+                                    <span class="priority-count-text" id="priority-high-text">0 tasks</span>
+                                    <div class="progress-track">
+                                        <div class="progress-fill high" id="priority-high-bar" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Medium Priority -->
+                            <div class="priority-row priority-medium">
+                                <div class="priority-info">
+                                    <span class="priority-badge-tag medium">Medium</span>
+                                    <span class="priority-summary">Regular project tasks and requests</span>
+                                </div>
+                                <div class="priority-metric">
+                                    <span class="priority-count-text" id="priority-medium-text">0 tasks</span>
+                                    <div class="progress-track">
+                                        <div class="progress-fill medium" id="priority-medium-bar" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Low Priority -->
+                            <div class="priority-row priority-low">
+                                <div class="priority-info">
+                                    <span class="priority-badge-tag low">Low</span>
+                                    <span class="priority-summary">Minor tasks and low-urgency follow-ups</span>
+                                </div>
+                                <div class="priority-metric">
+                                    <span class="priority-count-text" id="priority-low-text">0 tasks</span>
+                                    <div class="progress-track">
+                                        <div class="progress-fill low" id="priority-low-bar" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Section D: Tasks -->
+                <section class="dashboard-section table-section">
+                    <div class="section-title-wrap">
+                        <div>
+                            <h2 class="section-heading">Tasks</h2>
+                            <p class="section-subtext">Actionable items identified from your incoming emails</p>
+                        </div>
+                    </div>
+
+                    <!-- Table Wrapper -->
+                    <div class="table-card" id="tasks-table-container">
+                        <div class="table-container">
+                            <table class="tasks-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="col-title">Task Title & Description</th>
+                                        <th scope="col" class="col-priority">Priority</th>
+                                        <th scope="col" class="col-status">Status</th>
+                                        <th scope="col" class="col-due">Due Date</th>
+                                        <th scope="col" class="col-email">Original Email</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tasks-table-body">
+                                    <!-- Dynamic rows loaded via index.js -->
+                                    <tr>
+                                        <td colspan="5">
+                                            <div class="loading-spinner-wrap">
+                                                <div class="loading-spinner"></div>
+                                                <span>Connecting to database & loading tasks...</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- Dashboard Footer -->
+            <footer class="dashboard-footer">
+                <p>AI Email Action Manager</p>
+                <p class="footer-subtext">Organize your work. Stay focused. Get things done.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Load the Supabase JavaScript client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Initialize the Supabase connection -->
+    <script src="js/supabase-client.js"></script>
+
+    <!-- Verify user session and fetch live database records -->
+    <script src="js/index.js"></script>
+
+</body>
+
+</html>
